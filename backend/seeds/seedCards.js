@@ -9,36 +9,50 @@ const Card = require('../models/Card');
 
     const sample = [
       {
-        term: 'dropout rates',
-        definitionEn: 'The percentage of students who leave school before completion',
-        definitionTr: 'Okulu tamamlamadan ayrılan öğrencilerin yüzdesi',
-        partOfSpeech: 'noun phrase',
-        collocations: ['reduce dropout rates', 'lower dropout rates'],
-        phraseBank: ['significantly reduce dropout rates'],
+        wordDe: 'der Bahnhof',
+        translationTr: 'tren istasyonu',
+        translationEn: 'train station',
+        article: 'der',
+        plural: 'die Bahnhoefe',
+        level: 'A1',
+        partOfSpeech: 'noun',
+        collocations: ['zum Bahnhof gehen', 'am Bahnhof warten'],
         examples: [
-          { en: 'The new policy aims to reduce dropout rates.', tr: 'Yeni politika, okul terki oranlarını azaltmayı hedefliyor.' }
+          { de: 'Ich treffe dich am Bahnhof.', tr: 'Seninle istasyonda bulusuyorum.' },
         ],
-        tags: ['IELTS', 'Education'],
-        box: 1, interval: 1, dueAt: new Date()
+        tags: ['A1', 'Alltag'],
+        topic: 'Reisen',
       },
       {
-        term: 'pose a threat',
-        definitionEn: 'To present a danger',
-        definitionTr: 'Tehdit oluşturmak',
-        partOfSpeech: 'verb phrase',
-        collocations: ['pose a risk', 'pose a challenge'],
-        phraseBank: ['pose a serious threat to'],
+        wordDe: 'lernen',
+        translationTr: 'ogrenmek',
+        translationEn: 'to learn',
+        level: 'A1',
+        partOfSpeech: 'verb',
+        collocations: ['Deutsch lernen', 'aus Fehlern lernen'],
         examples: [
-          { en: 'Rising sea levels pose a threat to coastal cities.', tr: 'Yükselen deniz seviyeleri kıyı şehirleri için tehdit oluşturuyor.' }
+          { de: 'Ich lerne jeden Tag neue Woerter.', tr: 'Her gun yeni kelimeler ogreniyorum.' },
         ],
-        tags: ['IELTS', 'Environment'],
-        box: 1, interval: 1, dueAt: new Date()
-      }
+        tags: ['A1', 'Pruefung'],
+        topic: 'Bildung',
+      },
+      {
+        wordDe: 'zuverlaessig',
+        translationTr: 'guvenilir',
+        translationEn: 'reliable',
+        level: 'B1',
+        partOfSpeech: 'adjective',
+        examples: [
+          { de: 'Sie ist eine sehr zuverlaessige Kollegin.', tr: 'O cok guvenilir bir is arkadasidir.' },
+        ],
+        tags: ['B1', 'Arbeit'],
+        topic: 'Arbeit',
+      },
     ];
 
     await Card.deleteMany({});
     await Card.insertMany(sample);
-    console.log('✅ Seed inserted');
+    console.log('Seed inserted:', sample.length);
   } catch (e) {
     console.error(e);
   } finally {

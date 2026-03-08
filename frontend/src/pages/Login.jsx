@@ -91,10 +91,17 @@ export default function Login() {
     setErr('');
     setLoading(true);
     try {
-      const data =
+      const authPromise =
         mode === 'login'
-          ? await login(username, password)
-          : await register(username, password, email || undefined);
+          ? login(username, password)
+          : register(username, password, email || undefined);
+
+      const data = await Promise.race([
+        authPromise,
+        new Promise((_, reject) =>
+          setTimeout(() => reject(new Error('Auth istegi zaman asimina ugradi (15sn).')), 15000)
+        ),
+      ]);
       signin(data);          // token + user set edilir
       nav('/manage');        // girişten sonra yönet sayfasına
     } catch (e) {
